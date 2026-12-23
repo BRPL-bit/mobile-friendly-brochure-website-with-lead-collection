@@ -12,6 +12,7 @@ A fast, mobile-friendly static site built with [Astro](https://astro.build). It 
 ```
 mobile-friendly-brochure-website-with-lead-collection/
 ├── astro.config.mjs            # build settings (static output → dist/)
+├── wrangler.jsonc              # Cloudflare deploy config (serves dist/)
 ├── package.json
 ├── tsconfig.json
 ├── .nvmrc                      # Node 22 (Cloudflare Pages uses it)
@@ -77,18 +78,25 @@ npm run dev
 
 Open http://localhost:4321. Run `npm run build` to create `dist/`.
 
-## 2. Deploy: GitHub + Cloudflare Pages
+## 2. Deploy: GitHub + Cloudflare
 
-1. Push this folder to a GitHub repository.
-2. In Cloudflare, go to **Workers & Pages → Create → Pages → Connect to Git** and pick the repository.
-3. Build settings:
-   - Framework preset: **Astro**
-   - Build command: `npm run build`
-   - Build output directory: `dist`
-4. Optional: under **Settings → Variables and Secrets**, add `PUBLIC_GA4_ID` and `PUBLIC_LEADS_ENDPOINT`. These override `content.ts`.
-5. Add your custom domain under **Custom domains**.
+The repository includes `wrangler.jsonc`, which tells Cloudflare to serve the built `dist/` folder. Either Cloudflare setup works:
 
-Every `git push` redeploys automatically.
+**A. Workers (Cloudflare's current default: Workers & Pages → Create → Import a repository)**
+- Build command: `npm run build`
+- Deploy command: `npx wrangler deploy`
+- Root directory: `/`
+
+**B. Pages (Workers & Pages → Create → Pages → Connect to Git)**
+- Framework preset: **Astro**
+- Build command: `npm run build`
+- Build output directory: `dist`
+
+Then:
+1. Optional: under **Settings → Variables and Secrets** (build variables), add `PUBLIC_GA4_ID` and `PUBLIC_LEADS_ENDPOINT`. These override `content.ts`.
+2. Add your domain under **Domains & Routes** (Workers) or **Custom domains** (Pages).
+
+Every `git push` to `main` redeploys automatically.
 
 ## 3. Lead form → Google Sheets (one-time, about 5 minutes)
 

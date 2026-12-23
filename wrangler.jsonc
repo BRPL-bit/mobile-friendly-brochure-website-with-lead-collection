@@ -1,0 +1,14 @@
+// Cloudflare deploy config. The site is fully static: Cloudflare serves the
+// built files in ./dist (created by `npm run build`). No server code runs.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "mobile-friendly-brochure-website-with-lead-collection",
+  "compatibility_date": "2026-12-17",
+  "assets": {
+    "directory": "./dist",
+    // /privacy-policy → /privacy-policy/ (matches the site's links and canonical URLs)
+    "html_handling": "auto-trailing-slash",
+    // unknown URLs show dist/404.html with a 404 status
+    "not_found_handling": "404-page"
+  }
+}
