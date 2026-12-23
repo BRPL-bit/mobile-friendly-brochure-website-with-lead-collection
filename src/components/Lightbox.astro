@@ -1,0 +1,16 @@
+---
+// Full-screen image viewer used by Gallery, Plans and the location map.
+import Icon from './Icon.astro';
+---
+<dialog class="lightbox" id="lightbox" aria-label="Image viewer">
+  <button type="button" class="lb-close" aria-label="Close" data-close-dialog><Icon name="close" /></button>
+  <button type="button" class="lb-nav lb-prev" aria-label="Previous image" data-lb-prev><Icon name="left" /></button>
+  <figure class="lb-figure">
+    <div class="lb-scroll"><img src="" alt="" data-lb-img /></div>
+    <figcaption>
+      <span data-lb-caption></span>
+      <a href="#" target="_blank" rel="noopener" class="lb-open" data-lb-open><Icon name="external" size={16} />Open full size</a>
+    </figcaption>
+  </figure>
+  <button type="button" class="lb-nav lb-next" aria-label="Next image" data-lb-next><Icon name="right" /></button>
+</dialog>

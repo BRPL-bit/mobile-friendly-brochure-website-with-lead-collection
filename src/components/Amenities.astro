@@ -1,0 +1,23 @@
+---
+import { amenities } from '../data/content';
+---
+<section class="section section--alt" id="amenities" aria-labelledby="amenities-title">
+  <div class="container">
+    <p class="eyebrow">Amenities</p>
+    <h2 id="amenities-title" class="section-title">{amenities.heading}</h2>
+    <p class="section-intro">{amenities.intro}</p>
+    <ul class="amenity-grid">
+      {amenities.items.map((a) => (
+        <li>
+          <article class="amenity">
+            <img src={a.image} alt={`${a.title} at Codename Monopoly (${a.note.toLowerCase()})`} loading="lazy" decoding="async" width="500" height="460" />
+            <div class="amenity-body">
+              <h3>{a.title}</h3>
+              <span class="tag">{a.note}</span>
+            </div>
+          </article>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

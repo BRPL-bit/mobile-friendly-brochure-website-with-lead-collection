@@ -1,0 +1,12 @@
+---
+import { cookieBanner } from '../data/content';
+---
+{cookieBanner.enabled && (
+  <div class="cookie-banner" role="region" aria-label="Cookie notice" data-cookie-banner hidden>
+    <p>{cookieBanner.text} <a href="/cookie-policy/">Cookie Policy</a></p>
+    <div class="cookie-actions">
+      <button type="button" class="btn btn--ghost btn--sm" data-cookie="denied">{cookieBanner.decline}</button>
+      <button type="button" class="btn btn--gold btn--sm" data-cookie="granted">{cookieBanner.accept}</button>
+    </div>
+  </div>
+)}

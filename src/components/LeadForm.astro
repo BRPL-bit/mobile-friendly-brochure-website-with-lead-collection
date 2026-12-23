@@ -1,0 +1,80 @@
+---
+// Reusable lead form. Submissions are sent to Google Sheets (see src/scripts/main.ts
+// and google-apps-script/Code.gs). All labels/options come from content.ts → leads.
+import { leads } from '../data/content';
+
+interface Props {
+  id: string; // unique per page
+  source: string; // shows in the Sheet's "Source" column, e.g. 'Hero Form'
+  submitLabel?: string;
+  showMessage?: boolean;
+  redirect?: boolean; // go to the thank-you page after success
+  compact?: boolean;
+}
+const { id, source, submitLabel = 'Get Details', showMessage = false, redirect = true, compact = false } = Astro.props;
+---
+<form
+  class:list={['lead-form', { 'lead-form--compact': compact }]}
+  id={id}
+  data-lead-form
+  data-source={source}
+  data-redirect={redirect ? leads.thankYouPath : ''}
+  novalidate
+>
+  <div class="field">
+    <label for={`${id}-name`}>Full name</label>
+    <input id={`${id}-name`} name="name" type="text" autocomplete="name" required minlength="2" maxlength="80" placeholder="Your name" />
+  </div>
+  <div class="field">
+    <label for={`${id}-phone`}>Mobile number</label>
+    <input
+      id={`${id}-phone`}
+      name="phone"
+      type="tel"
+      inputmode="tel"
+      autocomplete="tel"
+      required
+      pattern="^(\+?91[\s-]?)?[6-9]\d{9}$"
+      maxlength="16"
+      placeholder="10-digit mobile"
+    />
+  </div>
+  <div class="field">
+    <label for={`${id}-email`}>Email <span class="opt">(optional)</span></label>
+    <input id={`${id}-email`} name="email" type="email" autocomplete="email" maxlength="120" placeholder="you@example.com" />
+  </div>
+  <div class="field-row">
+    <div class="field">
+      <label for={`${id}-interest`}>Interested in</label>
+      <select id={`${id}-interest`} name="interest">
+        {leads.interestOptions.map((o) => <option value={o}>{o}</option>)}
+      </select>
+    </div>
+    {leads.budgetOptions.length > 0 && (
+      <div class="field">
+        <label for={`${id}-budget`}>Budget</label>
+        <select id={`${id}-budget`} name="budget">
+          <option value="">Select</option>
+          {leads.budgetOptions.map((o) => <option value={o}>{o}</option>)}
+        </select>
+      </div>
+    )}
+  </div>
+  {showMessage && (
+    <div class="field">
+      <label for={`${id}-message`}>Message <span class="opt">(optional)</span></label>
+      <textarea id={`${id}-message`} name="message" rows="3" maxlength="500" placeholder="Preferred unit size, site visit date, etc."></textarea>
+    </div>
+  )}
+  <!-- Honeypot: humans never see or fill this; bots do. -->
+  <div class="hp" aria-hidden="true">
+    <label for={`${id}-website`}>Website</label>
+    <input id={`${id}-website`} name="website" type="text" tabindex="-1" autocomplete="off" />
+  </div>
+  <label class="consent">
+    <input type="checkbox" name="consent" value="yes" checked required />
+    <span>{leads.consentText}</span>
+  </label>
+  <button type="submit" class="btn btn--gold btn--block">{submitLabel}</button>
+  <p class="form-status" role="status" aria-live="polite"></p>
+</form>

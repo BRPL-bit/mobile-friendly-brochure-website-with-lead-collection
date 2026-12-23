@@ -1,0 +1,38 @@
+---
+import { footer, contact, operator, rera, nav, telLink, whatsappLink } from '../data/content';
+import Icon from './Icon.astro';
+---
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <a href="/" class="logo logo--footer" aria-label="Codename Monopoly home">
+        <span class="logo-eyebrow">Codename</span>
+        <span class="logo-word">Monopoly</span>
+      </a>
+      <p class="muted">{footer.about}</p>
+      {rera.registrationNo && <p class="small">MahaRERA No.: <strong>{rera.registrationNo}</strong></p>}
+      {operator.agentReraNo && <p class="small">{operator.role}: {operator.name} | Agent RERA No.: {operator.agentReraNo}</p>}
+    </div>
+    <div>
+      <h2 class="footer-title">Explore</h2>
+      <ul class="footer-links">
+        {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+      </ul>
+    </div>
+    <div>
+      <h2 class="footer-title">Contact</h2>
+      <address class="footer-contact">
+        <a href={telLink} data-track="call_click"><Icon name="phone" size={18} />{contact.phoneDisplay}</a>
+        <a href={whatsappLink} target="_blank" rel="noopener" data-track="whatsapp_click"><Icon name="whatsapp" size={18} />WhatsApp us</a>
+        <a href={`mailto:${contact.email}`} data-track="email_click"><Icon name="mail" size={18} />{contact.email}</a>
+        <span><Icon name="pin" size={18} />Sales Office: {contact.salesOffice}</span>
+      </address>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <p>{footer.copyright}</p>
+    <ul class="legal-links">
+      {footer.legalLinks.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+    </ul>
+  </div>
+</footer>

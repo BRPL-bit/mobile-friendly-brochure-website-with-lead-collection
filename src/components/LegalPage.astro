@@ -1,0 +1,22 @@
+---
+// Shared template for Privacy / Cookie / Terms pages.
+import { operator, legalPages } from '../data/content';
+interface Props {
+  page: { title: string; sections: { heading: string; paragraphs: string[] }[] };
+}
+const { page } = Astro.props;
+const fill = (t: string) => t.replaceAll('{operator}', operator.name).replaceAll('{email}', operator.email);
+---
+<article class="section legal">
+  <div class="container container--narrow">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> / <span>{page.title}</span></nav>
+    <h1 class="section-title">{page.title}</h1>
+    <p class="muted">Last updated: {legalPages.updated}</p>
+    {page.sections.map((s) => (
+      <section>
+        <h2>{s.heading}</h2>
+        {s.paragraphs.map((p) => <p>{fill(p)}</p>)}
+      </section>
+    ))}
+  </div>
+</article>

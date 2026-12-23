@@ -1,0 +1,32 @@
+---
+import { highlights } from '../data/content';
+import Icon from './Icon.astro';
+---
+<section class="section" id="highlights" aria-labelledby="highlights-title">
+  <div class="container">
+    <div class="split">
+      <div>
+        <p class="eyebrow">Project Highlights</p>
+        <h2 id="highlights-title" class="section-title">{highlights.heading}</h2>
+      </div>
+      <div class="prose">
+        {highlights.intro.map((p) => <p>{p}</p>)}
+      </div>
+    </div>
+    <ul class="stats">
+      {highlights.stats.map((s) => (
+        <li><span class="stat-value">{s.value}</span><span class="stat-label">{s.label}</span></li>
+      ))}
+    </ul>
+    <ul class="feature-grid">
+      {highlights.items.map((item) => (
+        <li class="feature">
+          <span class="feature-icon"><Icon name={item.icon} size={28} /></span>
+          <h3>{item.title}</h3>
+          <p>{item.text}</p>
+        </li>
+      ))}
+    </ul>
+    {highlights.footnote && <p class="footnote">{highlights.footnote}</p>}
+  </div>
+</section>

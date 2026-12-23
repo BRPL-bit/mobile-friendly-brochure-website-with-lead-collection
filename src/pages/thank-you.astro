@@ -1,0 +1,21 @@
+---
+// Conversion page: forms redirect here after a successful submit.
+// In GA4, mark the "generate_lead" event as a Key event (conversion).
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site, legalPages, telLink, whatsappLink, contact } from '../data/content';
+const t = legalPages.thankYou;
+---
+<BaseLayout title={`${t.title} | ${site.name}`} description={t.text} path="/thank-you/" noindex>
+  <section class="section thank-you">
+    <div class="container container--narrow center">
+      <p class="eyebrow">Codename Monopoly</p>
+      <h1 class="section-title">{t.heading}</h1>
+      <p class="section-intro">{t.text}</p>
+      <div class="hero-ctas center-row">
+        <a class="btn btn--gold" href="/#plans">View Floor Plans</a>
+        <a class="btn btn--ghost" href={whatsappLink} target="_blank" rel="noopener" data-track="whatsapp_click">WhatsApp us</a>
+        <a class="btn btn--ghost" href={telLink} data-track="call_click">Call {contact.phoneDisplay}</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

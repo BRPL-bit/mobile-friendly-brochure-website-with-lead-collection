@@ -1,0 +1,9 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import LegalPage from '../components/LegalPage.astro';
+import { site, legalPages } from '../data/content';
+const page = legalPages.cookie;
+---
+<BaseLayout title={`${page.title} | ${site.name}`} description={page.description} path="/cookie-policy/">
+  <LegalPage page={page} />
+</BaseLayout>

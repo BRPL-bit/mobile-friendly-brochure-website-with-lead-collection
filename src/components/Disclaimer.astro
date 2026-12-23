@@ -1,0 +1,10 @@
+---
+import { disclaimer, operator } from '../data/content';
+---
+<section class="disclaimer" id="disclaimer" aria-labelledby="disclaimer-title">
+  <div class="container">
+    <h2 id="disclaimer-title">{disclaimer.heading}</h2>
+    {operator.notOfficialNote && <p><strong>{operator.notOfficialNote}</strong></p>}
+    {disclaimer.text.map((t) => <p>{t}</p>)}
+  </div>
+</section>

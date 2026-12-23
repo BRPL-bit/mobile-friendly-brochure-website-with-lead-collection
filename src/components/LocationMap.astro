@@ -1,0 +1,32 @@
+---
+import { location, contact } from '../data/content';
+import Icon from './Icon.astro';
+---
+<section class="section" id="location" aria-labelledby="location-title">
+  <div class="container">
+    <p class="eyebrow">Location</p>
+    <h2 id="location-title" class="section-title">{location.heading}</h2>
+    <p class="section-intro">{location.intro}</p>
+    <div class="map-grid">
+      <div data-lightbox-group="map">
+        <button type="button" class="map-img" data-lightbox-item data-src={location.mapImage} data-caption="Location map (not to scale)" aria-label="View location map larger">
+          <img src={location.mapImage} alt={location.mapImageAlt} loading="lazy" decoding="async" width="2000" height="1414" />
+          <span class="g-zoom"><Icon name="zoom" size={20} /></span>
+        </button>
+      </div>
+      <div class="map-embed" data-map-embed data-src={location.mapEmbedUrl}>
+        <button type="button" class="map-load">
+          <Icon name="pin" size={32} />
+          <span>Load interactive Google Map</span>
+        </button>
+      </div>
+    </div>
+    <div class="map-actions">
+      <p><Icon name="pin" size={18} /> <strong>Sales Office:</strong> {contact.salesOffice}</p>
+      <a class="btn btn--ghost btn--sm" href={location.directionsUrl} target="_blank" rel="noopener" data-track="directions_click">
+        <Icon name="directions" size={16} /> Get Directions
+      </a>
+      <button type="button" class="btn btn--gold btn--sm" data-open-enquiry data-source="Location: Site Visit">Book a Site Visit</button>
+    </div>
+  </div>
+</section>

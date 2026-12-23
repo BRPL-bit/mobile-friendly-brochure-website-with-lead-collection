@@ -1,0 +1,27 @@
+---
+// Google Analytics 4 (gtag.js), placed in <head> by BaseLayout.
+// The Measurement ID comes from content.ts → analytics.ga4Id (or the PUBLIC_GA4_ID
+// environment variable). While it is still G-XXXXXXXXXX, the GA script is not loaded.
+import { analytics, gaEnabled, cookieBanner } from '../data/content';
+const gaId = analytics.ga4Id;
+const requireConsent = cookieBanner.enabled && cookieBanner.requireConsent;
+---
+{gaEnabled && <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}></script>}
+<script is:inline define:vars={{ gaId, gaEnabled, requireConsent }}>
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { dataLayer.push(arguments); }
+  window.gtag = gtag;
+  var choice = null;
+  try { choice = localStorage.getItem('cm_consent'); } catch (e) {}
+  var allowed = choice === 'granted' || (!requireConsent && choice !== 'denied');
+  gtag('consent', 'default', {
+    analytics_storage: allowed ? 'granted' : 'denied',
+    ad_storage: allowed ? 'granted' : 'denied',
+    ad_user_data: allowed ? 'granted' : 'denied',
+    ad_personalization: 'denied',
+  });
+  if (gaEnabled) {
+    gtag('js', new Date());
+    gtag('config', gaId);
+  }
+</script>

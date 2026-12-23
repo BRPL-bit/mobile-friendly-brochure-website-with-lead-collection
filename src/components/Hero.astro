@@ -1,0 +1,42 @@
+---
+import { hero } from '../data/content';
+import LeadForm from './LeadForm.astro';
+---
+<section class="hero" id="top" aria-labelledby="hero-title">
+  <img
+    class="hero-bg"
+    src={hero.image}
+    srcset={`${hero.imageSmall} 960w, ${hero.image} 1920w`}
+    sizes="100vw"
+    alt={hero.imageAlt}
+    width="1920"
+    height="1462"
+    fetchpriority="high"
+    decoding="async"
+  />
+  <div class="hero-shade" aria-hidden="true"></div>
+  <div class="container hero-inner">
+    <div class="hero-copy">
+      <p class="hero-location">{hero.location}</p>
+      <h1 id="hero-title" class="hero-title">
+        <span class="hero-eyebrow">{hero.eyebrow}</span>
+        <span class="hero-word">{hero.title}</span>
+      </h1>
+      <p class="hero-tagline">{hero.tagline}</p>
+      <p class="hero-subline">{hero.subline}</p>
+      <ul class="hero-badges">
+        {hero.badges.map((b) => <li>{b}</li>)}
+      </ul>
+      <p class="hero-price">{hero.priceTeaser}</p>
+      <div class="hero-ctas">
+        <button type="button" class="btn btn--gold" data-open-enquiry data-source="Hero: Cost Sheet">{hero.ctaPrimary}</button>
+        <button type="button" class="btn btn--ghost" data-open-enquiry data-source="Hero: Floor Plans">{hero.ctaSecondary}</button>
+      </div>
+    </div>
+    <aside class="hero-form card" aria-labelledby="hero-form-title">
+      <h2 id="hero-form-title" class="card-title">{hero.formTitle}</h2>
+      <p class="card-sub">{hero.formSubtitle}</p>
+      <LeadForm id="hero-form" source="Hero Form" submitLabel="Get Cost Sheet" compact />
+    </aside>
+  </div>
+</section>

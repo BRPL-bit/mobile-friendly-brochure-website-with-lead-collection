@@ -1,0 +1,6 @@
+# Replace https://example.com with your live domain
+User-agent: *
+Allow: /
+Disallow: /thank-you/
+
+Sitemap: https://example.com/sitemap.xml

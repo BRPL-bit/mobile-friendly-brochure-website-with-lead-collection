@@ -1,0 +1,118 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import Highlights from '../components/Highlights.astro';
+import Amenities from '../components/Amenities.astro';
+import Gallery from '../components/Gallery.astro';
+import Plans from '../components/Plans.astro';
+import CostSheet from '../components/CostSheet.astro';
+import Connectivity from '../components/Connectivity.astro';
+import LocationMap from '../components/LocationMap.astro';
+import Rera from '../components/Rera.astro';
+import Developer from '../components/Developer.astro';
+import Faq from '../components/Faq.astro';
+import ContactSection from '../components/ContactSection.astro';
+import Disclaimer from '../components/Disclaimer.astro';
+import { site, seo, hero, contact, developer, amenities, faqs, gallery } from '../data/content';
+
+const abs = (p: string) => new URL(p, site.url).toString();
+
+// JSON-LD structured data (Google rich results). Built from content.ts.
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': abs('/#website'),
+      url: abs('/'),
+      name: site.name,
+      inLanguage: site.language,
+    },
+    {
+      '@type': 'Organization',
+      '@id': abs('/#developer'),
+      name: developer.legalName,
+      alternateName: developer.name,
+      logo: abs(developer.logo),
+    },
+    {
+      '@type': ['RealEstateAgent', 'LocalBusiness'],
+      '@id': abs('/#sales-office'),
+      name: `${site.name}: Sales Office`,
+      url: abs('/'),
+      image: abs(seo.ogImage),
+      telephone: contact.phoneLink,
+      email: contact.email,
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: contact.addressParts.street,
+        addressLocality: contact.addressParts.locality,
+        addressRegion: contact.addressParts.region,
+        postalCode: contact.addressParts.postalCode,
+        addressCountry: contact.addressParts.country,
+      },
+      geo: { '@type': 'GeoCoordinates', latitude: contact.geo.latitude, longitude: contact.geo.longitude },
+      areaServed: 'Navi Mumbai',
+    },
+    {
+      '@type': 'Place',
+      '@id': abs('/#project'),
+      name: site.name,
+      description: seo.home.description,
+      image: [abs(hero.image), ...gallery.items.slice(0, 3).map((g) => abs(g.src))],
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: contact.addressParts.street,
+        addressLocality: contact.addressParts.locality,
+        addressRegion: contact.addressParts.region,
+        postalCode: contact.addressParts.postalCode,
+        addressCountry: contact.addressParts.country,
+      },
+      geo: { '@type': 'GeoCoordinates', latitude: contact.geo.latitude, longitude: contact.geo.longitude },
+      amenityFeature: amenities.items.map((a) => ({ '@type': 'LocationFeatureSpecification', name: a.title, value: true })),
+    },
+    {
+      '@type': 'Service',
+      '@id': abs('/#service'),
+      serviceType: 'Sale of commercial office spaces and retail shops',
+      name: `${site.name}: Commercial Offices & Shops in Vashi`,
+      provider: { '@id': abs('/#developer') },
+      areaServed: { '@type': 'City', name: 'Navi Mumbai' },
+      url: abs('/'),
+    },
+    ...(faqs.items.length
+      ? [{
+          '@type': 'FAQPage',
+          '@id': abs('/#faq'),
+          mainEntity: faqs.items.map((f) => ({
+            '@type': 'Question',
+            name: f.q,
+            acceptedAnswer: { '@type': 'Answer', text: f.a },
+          })),
+        }]
+      : []),
+  ],
+};
+---
+<BaseLayout
+  title={seo.home.title}
+  description={seo.home.description}
+  keywords={seo.home.keywords}
+  path="/"
+  schema={schema}
+  preloadImage={{ src: hero.image, srcset: `${hero.imageSmall} 960w, ${hero.image} 1920w` }}
+>
+  <Hero />
+  <Highlights />
+  <Amenities />
+  <Gallery />
+  <Plans />
+  <CostSheet />
+  <Connectivity />
+  <LocationMap />
+  <Rera />
+  <Developer />
+  <Faq />
+  <ContactSection />
+  <Disclaimer />
+</BaseLayout>

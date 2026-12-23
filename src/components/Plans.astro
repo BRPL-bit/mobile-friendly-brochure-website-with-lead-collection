@@ -1,0 +1,57 @@
+---
+import { plans } from '../data/content';
+import Icon from './Icon.astro';
+---
+<section class="section section--alt" id="plans" aria-labelledby="plans-title">
+  <div class="container">
+    <p class="eyebrow">Floor Plans</p>
+    <h2 id="plans-title" class="section-title">{plans.heading}</h2>
+    <p class="section-intro">{plans.intro}</p>
+
+    <div class="tabs" role="tablist" aria-label="Plan categories">
+      {plans.groups.map((g, i) => (
+        <button
+          type="button"
+          role="tab"
+          id={`plan-tab-${i}`}
+          aria-controls={`plan-panel-${i}`}
+          aria-selected={i === 0 ? 'true' : 'false'}
+          tabindex={i === 0 ? 0 : -1}
+          data-tab
+        >{g.tab}</button>
+      ))}
+    </div>
+
+    {plans.groups.map((g, i) => (
+      <div
+        class="tab-panel"
+        role="tabpanel"
+        id={`plan-panel-${i}`}
+        aria-labelledby={`plan-tab-${i}`}
+        hidden={i !== 0}
+      >
+        <ul class="plan-grid" data-lightbox-group={`plans-${i}`}>
+          {g.items.map((p) => (
+            <li>
+              <article class:list={['plan-card', { 'is-gated': plans.gated }]} data-gated={plans.gated ? 'true' : 'false'}>
+                <button type="button" class="plan-thumb" data-lightbox-item data-src={p.src} data-caption={`${p.title}: ${p.subtitle}`} aria-label={`View ${p.title}`}>
+                  <img src={p.src.replace('.webp', '-thumb.webp')} alt={`${p.title} layout plan of Codename Monopoly`} loading="lazy" decoding="async" width="800" height="566" />
+                  <span class="plan-zoom"><Icon name="zoom" size={20} /> View</span>
+                </button>
+                {plans.gated && (
+                  <button type="button" class="plan-lock" data-open-enquiry data-source={`Plan Unlock: ${p.title}`} data-unlock>
+                    <Icon name="lock" size={22} /><span>{plans.gateText}</span>
+                  </button>
+                )}
+                <div class="plan-body">
+                  <h3>{p.title}</h3>
+                  <p>{p.subtitle}</p>
+                </div>
+              </article>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </div>
+</section>

@@ -1,0 +1,15 @@
+---
+// Pop-up enquiry form. Opened by any element with data-open-enquiry,
+// and automatically after leads.popupDelaySeconds.
+import { leads } from '../data/content';
+import LeadForm from './LeadForm.astro';
+import Icon from './Icon.astro';
+---
+<dialog class="modal" id="enquiry-modal" aria-labelledby="enquiry-title" data-popup-delay={leads.popupDelaySeconds}>
+  <div class="modal-card">
+    <button type="button" class="modal-close" aria-label="Close" data-close-dialog><Icon name="close" /></button>
+    <p class="eyebrow">Codename Monopoly, Vashi</p>
+    <h2 id="enquiry-title" class="modal-title">Get Cost Sheet & Floor Plans</h2>
+    <LeadForm id="modal-form" source="Popup" submitLabel="Send Me Details" redirect={false} compact />
+  </div>
+</dialog>

@@ -1,0 +1,114 @@
+/**
+ * CODENAME MONOPOLY: Website leads → Google Sheets
+ * ------------------------------------------------------------------
+ * SETUP (one time, about 5 minutes):
+ *  1. Create a new Google Sheet (e.g. "Monopoly Leads").
+ *  2. In the Sheet: Extensions → Apps Script. Delete any code, paste this file, Save.
+ *  3. (Optional) Set NOTIFY_EMAIL below to get an email for every new lead.
+ *  4. Click Deploy → New deployment → gear icon → "Web app".
+ *       Description: Website leads
+ *       Execute as:  Me
+ *       Who has access: Anyone
+ *     Click Deploy, authorise with your Google account, and copy the "Web app URL"
+ *     (it ends with /exec).
+ *  5. Paste that URL into src/data/content.ts → leads.endpoint
+ *     (or Cloudflare Pages env var PUBLIC_LEADS_ENDPOINT) and redeploy the site.
+ *
+ * IMPORTANT: after editing this script later, use Deploy → Manage deployments →
+ * Edit (pencil) → Version: "New version" → Deploy, so the SAME /exec URL keeps working.
+ */
+
+var SHEET_NAME = 'Leads';
+var NOTIFY_EMAIL = ''; // e.g. 'sales@yourdomain.com' (leave '' for no emails)
+
+var COLUMNS = [
+  'Timestamp', 'Name', 'Phone', 'Email', 'Interest', 'Budget', 'Message',
+  'Source', 'Page', 'Referrer',
+  'UTM Source', 'UTM Medium', 'UTM Campaign', 'UTM Term', 'UTM Content',
+  'GCLID', 'FBCLID', 'Consent', 'Client Time'
+];
+
+function doPost(e) {
+  var lock = LockService.getScriptLock();
+  lock.tryLock(10000);
+  try {
+    var p = (e && e.parameter) || {};
+
+    // Basic spam guard: honeypot field + required phone
+    if (p.website) return json_({ ok: true });
+    var phone = clean_(p.phone).replace(/[^\d+]/g, '');
+    if (!phone || phone.replace(/\D/g, '').length < 10) return json_({ ok: false, error: 'invalid phone' });
+
+    var sheet = getSheet_();
+    sheet.appendRow([
+      new Date(),
+      clean_(p.name),
+      "'" + phone, // leading ' keeps the number as text in Sheets
+      clean_(p.email),
+      clean_(p.interest),
+      clean_(p.budget),
+      clean_(p.message),
+      clean_(p.source),
+      clean_(p.page),
+      clean_(p.referrer),
+      clean_(p.utm_source),
+      clean_(p.utm_medium),
+      clean_(p.utm_campaign),
+      clean_(p.utm_term),
+      clean_(p.utm_content),
+      clean_(p.gclid),
+      clean_(p.fbclid),
+      clean_(p.consent),
+      clean_(p.submitted_at)
+    ]);
+
+    if (NOTIFY_EMAIL) {
+      MailApp.sendEmail({
+        to: NOTIFY_EMAIL,
+        subject: 'New Monopoly lead: ' + clean_(p.name) + ' (' + phone + ')',
+        body:
+          'Name: ' + clean_(p.name) + '\n' +
+          'Phone: ' + phone + '\n' +
+          'Email: ' + clean_(p.email) + '\n' +
+          'Interest: ' + clean_(p.interest) + '\n' +
+          'Budget: ' + clean_(p.budget) + '\n' +
+          'Message: ' + clean_(p.message) + '\n' +
+          'Source: ' + clean_(p.source) + '\n' +
+          'Campaign: ' + clean_(p.utm_source) + ' / ' + clean_(p.utm_medium) + ' / ' + clean_(p.utm_campaign) + '\n' +
+          'Page: ' + clean_(p.page)
+      });
+    }
+    return json_({ ok: true });
+  } catch (err) {
+    return json_({ ok: false, error: String(err) });
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+// Visiting the /exec URL in a browser shows this (handy to test the deployment).
+function doGet() {
+  return json_({ ok: true, message: 'Monopoly leads endpoint is live.' });
+}
+
+function getSheet_() {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sheet = ss.getSheetByName(SHEET_NAME) || ss.insertSheet(SHEET_NAME);
+  if (sheet.getLastRow() === 0) {
+    sheet.appendRow(COLUMNS);
+    sheet.setFrozenRows(1);
+    sheet.getRange(1, 1, 1, COLUMNS.length).setFontWeight('bold').setBackground('#f3e9d7');
+  }
+  return sheet;
+}
+
+// Trim, cap length, and neutralise spreadsheet formula injection (=, +, -, @).
+function clean_(v) {
+  var s = String(v == null ? '' : v).trim().slice(0, 1000);
+  if (/^[=+\-@]/.test(s)) s = "'" + s;
+  return s;
+}
+
+function json_(obj) {
+  return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
+}

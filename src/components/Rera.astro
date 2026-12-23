@@ -1,0 +1,14 @@
+---
+import { rera } from '../data/content';
+---
+<section class="section section--alt section--tight" id="rera" aria-labelledby="rera-title">
+  <div class="container rera">
+    <img src={rera.qrImage} alt={`MahaRERA QR code for ${rera.projectName}, registration ${rera.registrationNo}`} width="160" height="160" loading="lazy" />
+    <div>
+      <h2 id="rera-title" class="section-title section-title--sm">{rera.heading}</h2>
+      <p class="rera-no">Project Registration No.: <strong>{rera.registrationNo}</strong></p>
+      <p class="muted">{rera.note}</p>
+      <a href={rera.website} target="_blank" rel="noopener">{rera.website.replace('https://', '')}</a>
+    </div>
+  </div>
+</section>

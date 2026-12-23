@@ -1,0 +1,24 @@
+---
+import { connectivity } from '../data/content';
+import Icon from './Icon.astro';
+---
+<section class="section section--alt" id="connectivity" aria-labelledby="connectivity-title">
+  <div class="container">
+    <p class="eyebrow">Connectivity</p>
+    <h2 id="connectivity-title" class="section-title">{connectivity.heading}</h2>
+    <p class="section-intro">{connectivity.intro}</p>
+    <div class="conn-grid">
+      {connectivity.groups.map((g) => (
+        <article class="conn-card">
+          <h3><Icon name={g.icon} size={22} />{g.title}</h3>
+          <ul>
+            {g.items.map((i) => (
+              <li><span>{i.name}</span><span class="time">{i.time}</span></li>
+            ))}
+          </ul>
+        </article>
+      ))}
+    </div>
+    <p class="footnote">{connectivity.footnote}</p>
+  </div>
+</section>

@@ -1,0 +1,26 @@
+---
+import { nav, contact, telLink } from '../data/content';
+import Icon from './Icon.astro';
+---
+<header class="site-header" data-header>
+  <div class="container header-inner">
+    <a href="/" class="logo" aria-label="Codename Monopoly home">
+      <span class="logo-eyebrow">Codename</span>
+      <span class="logo-word">Monopoly</span>
+    </a>
+    <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+      <ul>
+        {nav.map((item) => <li><a href={item.href} data-nav-link>{item.label}</a></li>)}
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <a href={telLink} class="header-call" data-track="call_click">
+        <Icon name="phone" size={18} /><span>{contact.phoneDisplay}</span>
+      </a>
+      <button type="button" class="btn btn--gold btn--sm" data-open-enquiry data-source="Header Button">Enquire</button>
+      <button type="button" class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav" data-menu-toggle>
+        <Icon name="menu" />
+      </button>
+    </div>
+  </div>
+</header>

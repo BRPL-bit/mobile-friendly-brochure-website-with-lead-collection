@@ -1,0 +1,45 @@
+---
+// All <head> SEO tags: title, description, canonical, Open Graph, Twitter, JSON-LD.
+// Values come from src/data/content.ts. Nothing to edit here.
+import { site, seo } from '../data/content';
+
+interface Props {
+  title: string;
+  description: string;
+  path: string; // e.g. '/' or '/privacy-policy/'
+  noindex?: boolean;
+  keywords?: string;
+  schema?: object | object[];
+}
+const { title, description, path, noindex = false, keywords, schema } = Astro.props;
+const canonical = new URL(path, site.url).toString();
+const ogImage = new URL(seo.ogImage, site.url).toString();
+const schemas = schema ? (Array.isArray(schema) ? schema : [schema]) : [];
+---
+<title>{title}</title>
+<meta name="description" content={description} />
+{keywords && <meta name="keywords" content={keywords} />}
+<link rel="canonical" href={canonical} />
+<meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'} />
+
+<!-- Open Graph (Facebook, LinkedIn, WhatsApp) -->
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content={site.name} />
+<meta property="og:locale" content={site.locale} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={ogImage} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={seo.ogImageAlt} />
+
+<!-- Twitter / X -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={ogImage} />
+<meta name="twitter:image:alt" content={seo.ogImageAlt} />
+{seo.twitterHandle && <meta name="twitter:site" content={seo.twitterHandle} />}
+
+{schemas.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}

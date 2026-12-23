@@ -1,0 +1,24 @@
+---
+import { contact, contactSection, telLink, whatsappLink } from '../data/content';
+import LeadForm from './LeadForm.astro';
+import Icon from './Icon.astro';
+---
+<section class="section" id="contact" aria-labelledby="contact-title">
+  <div class="container split split--center">
+    <div>
+      <p class="eyebrow">Get in touch</p>
+      <h2 id="contact-title" class="section-title">{contactSection.heading}</h2>
+      <p class="section-intro">{contactSection.intro}</p>
+      <ul class="contact-list">
+        <li><Icon name="phone" /><a href={telLink} data-track="call_click">{contact.phoneDisplay}</a></li>
+        <li><Icon name="whatsapp" /><a href={whatsappLink} target="_blank" rel="noopener" data-track="whatsapp_click">Chat on WhatsApp</a></li>
+        <li><Icon name="mail" /><a href={`mailto:${contact.email}`} data-track="email_click">{contact.email}</a></li>
+        <li><Icon name="pin" /><span>Site: {contact.siteAddress}</span></li>
+      </ul>
+      <p class="muted small">{contact.hours}</p>
+    </div>
+    <div class="card">
+      <LeadForm id="contact-form" source="Contact Section" submitLabel={contactSection.submitLabel} showMessage />
+    </div>
+  </div>
+</section>

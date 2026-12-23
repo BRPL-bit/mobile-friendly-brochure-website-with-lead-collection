@@ -1,0 +1,43 @@
+---
+import { costSheet } from '../data/content';
+import Icon from './Icon.astro';
+---
+<section class="section" id="cost-sheet" aria-labelledby="cost-title">
+  <div class="container">
+    <p class="eyebrow">Pricing</p>
+    <h2 id="cost-title" class="section-title">{costSheet.heading}</h2>
+    <p class="section-intro">{costSheet.intro}</p>
+    <div class="table-wrap">
+      <table class="cost-table">
+        <caption class="sr-only">Codename Monopoly unit types, carpet areas and prices</caption>
+        <thead>
+          <tr>
+            {costSheet.columns.map((c) => <th scope="col">{c}</th>)}
+            <th scope="col"><span class="sr-only">Action</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          {costSheet.rows.map((r) => (
+            <tr>
+              <th scope="row" data-label={costSheet.columns[0]}>{r.type}</th>
+              <td data-label={costSheet.columns[1]}>{r.floor}</td>
+              <td data-label={costSheet.columns[2]}>{r.area}</td>
+              <td data-label={costSheet.columns[3]} class="price">{r.price}</td>
+              <td class="action">
+                <button type="button" class="btn btn--gold btn--sm" data-open-enquiry data-source={`Cost Sheet: ${r.type}`}>
+                  <Icon name="download" size={16} /> Price Breakup
+                </button>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <div class="cost-footer">
+      <ul class="notes">
+        {costSheet.notes.map((n) => <li>{n}</li>)}
+      </ul>
+      <button type="button" class="btn btn--gold" data-open-enquiry data-source="Cost Sheet: Main CTA">{costSheet.ctaLabel}</button>
+    </div>
+  </div>
+</section>
