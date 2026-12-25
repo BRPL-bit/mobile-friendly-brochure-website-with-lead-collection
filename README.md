@@ -32,7 +32,7 @@ mobile-friendly-brochure-website-with-lead-collection/
 │       ├── amenities/   (9 images)
 │       ├── gallery/     (6 images)
 │       ├── plans/       (9 plans + thumbnails)
-│       └── brand/       (developer logos, wordmark)
+│       └── brand/       (project logo SVGs, developer logos)
 └── src/
     ├── data/
     │   └── content.ts          # ★ EDIT THIS: all text, prices, contacts, SEO, GA4, form
@@ -120,6 +120,7 @@ In GA4, go to **Admin → Events** and mark `generate_lead` as a **Key event** (
 | What to change | Where (line ≈) |
 |---|---|
 | Live domain (canonical, OG, schema) | `site.url` (20). Also change it in `public/robots.txt` and `public/sitemap.xml` |
+| Project logo | `brand` (just below `site`). Files: `public/images/brand/monopoly-logo.svg` (light backgrounds), `monopoly-logo-light.svg` (dark backgrounds) |
 | GA4 Measurement ID | `analytics.ga4Id` (34) |
 | Google Sheets URL | `leads.endpoint` (43) |
 | Pop-up delay / dropdown options / consent text | `leads` (42–57) |

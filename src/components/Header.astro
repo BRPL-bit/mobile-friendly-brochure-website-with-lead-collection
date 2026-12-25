@@ -1,12 +1,11 @@
 ---
-import { nav, contact, telLink } from '../data/content';
+import { nav, contact, telLink, brand } from '../data/content';
 import Icon from './Icon.astro';
 ---
 <header class="site-header" data-header>
   <div class="container header-inner">
     <a href="/" class="logo" aria-label="Codename Monopoly home">
-      <span class="logo-eyebrow">Codename</span>
-      <span class="logo-word">Monopoly</span>
+      <img src={brand.logoOnDark} alt={brand.alt} width={brand.width} height={brand.height} />
     </a>
     <nav class="main-nav" id="main-nav" aria-label="Main navigation">
       <ul>

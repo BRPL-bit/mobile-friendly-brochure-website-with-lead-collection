@@ -1,13 +1,12 @@
 ---
-import { footer, contact, operator, rera, nav, telLink, whatsappLink } from '../data/content';
+import { footer, contact, operator, rera, nav, telLink, whatsappLink, brand } from '../data/content';
 import Icon from './Icon.astro';
 ---
 <footer class="site-footer">
   <div class="container footer-grid">
     <div>
       <a href="/" class="logo logo--footer" aria-label="Codename Monopoly home">
-        <span class="logo-eyebrow">Codename</span>
-        <span class="logo-word">Monopoly</span>
+        <img src={brand.logoOnDark} alt={brand.alt} width={brand.width} height={brand.height} loading="lazy" />
       </a>
       <p class="muted">{footer.about}</p>
       {rera.registrationNo && <p class="small">MahaRERA No.: <strong>{rera.registrationNo}</strong></p>}

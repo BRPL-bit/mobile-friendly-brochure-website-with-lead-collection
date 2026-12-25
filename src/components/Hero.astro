@@ -1,5 +1,5 @@
 ---
-import { hero } from '../data/content';
+import { hero, brand } from '../data/content';
 import LeadForm from './LeadForm.astro';
 ---
 <section class="hero" id="top" aria-labelledby="hero-title">
@@ -19,8 +19,7 @@ import LeadForm from './LeadForm.astro';
     <div class="hero-copy">
       <p class="hero-location">{hero.location}</p>
       <h1 id="hero-title" class="hero-title">
-        <span class="hero-eyebrow">{hero.eyebrow}</span>
-        <span class="hero-word">{hero.title}</span>
+        <img class="hero-logo" src={brand.logoOnDark} alt={brand.alt} width={brand.width} height={brand.height} fetchpriority="high" />
       </h1>
       <p class="hero-tagline">{hero.tagline}</p>
       <p class="hero-subline">{hero.subline}</p>

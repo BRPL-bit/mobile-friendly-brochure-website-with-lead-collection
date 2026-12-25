@@ -25,6 +25,16 @@ export const site = {
   themeColor: '#14110f',
 };
 
+// Project logo (official artwork, as crisp SVG). Replace the files in
+// public/images/brand/ to change it. logoOnDark = version with cream "POLY".
+export const brand = {
+  logo: '/images/brand/monopoly-logo.svg', // gold + dark, for light backgrounds
+  logoOnDark: '/images/brand/monopoly-logo-light.svg', // gold + cream, used on this dark site
+  alt: 'Codename Monopoly',
+  width: 3850, // intrinsic ratio of the SVG (keeps layout stable while loading)
+  height: 830,
+};
+
 // ─────────────────────────────────────────────────────────────────────────────
 // 2. GOOGLE ANALYTICS 4: replace G-XXXXXXXXXX once.
 //    (Or set PUBLIC_GA4_ID in Cloudflare Pages env vars, which overrides this.)
@@ -125,8 +135,7 @@ export const nav = [
 // 8. BANNER (hero)
 // ─────────────────────────────────────────────────────────────────────────────
 export const hero = {
-  eyebrow: 'Codename',
-  title: 'Monopoly',
+  // The banner shows the project logo (see `brand` above) as the page's main heading.
   location: 'Sector 2, Vashi, Navi Mumbai',
   tagline: 'Vashi’s only Grade-A commercial investment choice',
   subline: 'The build is complete. The details begin soon. Now in fit-out & finishing phase.',
