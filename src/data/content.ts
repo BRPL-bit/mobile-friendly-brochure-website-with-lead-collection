@@ -52,7 +52,7 @@ export const analytics = {
 export const leads = {
   endpoint:
     (import.meta.env.PUBLIC_LEADS_ENDPOINT as string | undefined) ||
-    'https://script.google.com/macros/s/XXXXXXXXXXXX/exec',
+    'https://script.google.com/macros/s/AKfycbzzv2VjIhz0bGF1aMgRflXUwFzFhiifwI6X20jzfMBiWyDdAA30stm0NVwSbUHSU09i/exec',
   // Where visitors go after a successful submit (good for GA4 conversion tracking)
   thankYouPath: '/thank-you/',
   // Auto-open the enquiry pop-up after N seconds (0 = never)
