@@ -2,8 +2,9 @@
  * CODENAME MONOPOLY: Website leads → Google Sheets
  * ------------------------------------------------------------------
  * SETUP (one time, about 5 minutes):
- *  1. Create a new Google Sheet (e.g. "Monopoly Leads").
- *  2. In the Sheet: Extensions → Apps Script. Delete any code, paste this file, Save.
+ *  1. Open the leads spreadsheet (SPREADSHEET_ID below). Leads are written to the
+ *     tab named in SHEET_NAME; it is created automatically, with headers, if missing.
+ *  2. In that spreadsheet: Extensions → Apps Script. Delete any code, paste this file, Save.
  *  3. (Optional) Set NOTIFY_EMAIL below to get an email for every new lead.
  *  4. Click Deploy → New deployment → gear icon → "Web app".
  *       Description: Website leads
@@ -18,7 +19,9 @@
  * Edit (pencil) → Version: "New version" → Deploy, so the SAME /exec URL keeps working.
  */
 
-var SHEET_NAME = 'Leads';
+// Leads spreadsheet: https://docs.google.com/spreadsheets/d/1cTAhz0BdjqiWvhWjBf6WPYX04TFIwFVBNWPE5-BYZsM/edit
+var SPREADSHEET_ID = '1cTAhz0BdjqiWvhWjBf6WPYX04TFIwFVBNWPE5-BYZsM';
+var SHEET_NAME = 'Codename Monopoly';
 var NOTIFY_EMAIL = ''; // e.g. 'sales@yourdomain.com' (leave '' for no emails)
 
 var COLUMNS = [
@@ -92,7 +95,7 @@ function doGet() {
 }
 
 function getSheet_() {
-  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var ss = SpreadsheetApp.openById(SPREADSHEET_ID);
   var sheet = ss.getSheetByName(SHEET_NAME) || ss.insertSheet(SHEET_NAME);
   if (sheet.getLastRow() === 0) {
     sheet.appendRow(COLUMNS);

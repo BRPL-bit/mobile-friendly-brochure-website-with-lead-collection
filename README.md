@@ -100,11 +100,11 @@ Every `git push` to `main` redeploys automatically.
 
 ## 3. Lead form → Google Sheets (one-time, about 5 minutes)
 
-1. Create a Google Sheet, then go to **Extensions → Apps Script**.
+1. Open the leads spreadsheet (already set in `Code.gs` → `SPREADSHEET_ID`), then go to **Extensions → Apps Script**.
 2. Paste in all of `google-apps-script/Code.gs` and save. If you want an email for every lead, set `NOTIFY_EMAIL`.
 3. Click **Deploy → New deployment → Web app**. Set *Execute as*: **Me** and *Who has access*: **Anyone**, then click **Deploy** and authorise.
 4. Copy the **Web app URL** (it ends in `/exec`) into `src/data/content.ts → leads.endpoint`.
-5. Push. Submit a test lead and a row should appear in the **Leads** tab.
+5. Push. Submit a test lead and a row should appear in the **Codename Monopoly** tab (created automatically if it doesn't exist).
 
 The sheet gets these columns: Timestamp, Name, Phone, Email, Interest, Budget, Message, Source (which form or button), Page, Referrer, UTM source/medium/campaign/term/content, GCLID, FBCLID, Consent, Client Time.
 

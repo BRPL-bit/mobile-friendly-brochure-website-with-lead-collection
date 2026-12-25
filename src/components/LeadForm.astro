@@ -22,11 +22,11 @@ const { id, source, submitLabel = 'Get Details', showMessage = false, redirect =
   novalidate
 >
   <div class="field">
-    <label for={`${id}-name`}>Full name</label>
+    <label for={`${id}-name`}>Full name <span class="req" aria-hidden="true">*</span></label>
     <input id={`${id}-name`} name="name" type="text" autocomplete="name" required minlength="2" maxlength="80" placeholder="Your name" />
   </div>
   <div class="field">
-    <label for={`${id}-phone`}>Mobile number</label>
+    <label for={`${id}-phone`}>Mobile number <span class="req" aria-hidden="true">*</span></label>
     <input
       id={`${id}-phone`}
       name="phone"
@@ -76,5 +76,6 @@ const { id, source, submitLabel = 'Get Details', showMessage = false, redirect =
     <span>{leads.consentText}</span>
   </label>
   <button type="submit" class="btn btn--gold btn--block">{submitLabel}</button>
+  <p class="req-note"><span class="req" aria-hidden="true">*</span> Required fields</p>
   <p class="form-status" role="status" aria-live="polite"></p>
 </form>

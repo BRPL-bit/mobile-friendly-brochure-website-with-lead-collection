@@ -140,6 +140,8 @@ address { font-style: normal; }
 .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .field label { font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
 .opt { text-transform: none; letter-spacing: 0; opacity: 0.8; }
+.req { color: var(--gold-light); font-weight: 500; }
+.req-note { margin: -4px 0 0; font-size: 0.72rem; color: var(--muted); }
 .field input, .field select, .field textarea {
   width: 100%; padding: 12px 14px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.14);
   background: rgba(255, 255, 255, 0.05); color: var(--text); font: inherit; font-size: 16px; /* 16px avoids iOS zoom */
