@@ -86,14 +86,10 @@ if (delay > 0 && !store.get(LEAD_KEY) && !sessionStorage.getItem('cm_popup')) {
   }, delay * 1000);
 }
 
-/* ---------- Gated floor plans ---------- */
-function unlockPlans() {
-  $$('[data-gated="true"]').forEach((c) => {
-    c.classList.remove('is-gated');
-    c.dataset.gated = 'false';
-  });
-}
-if (store.get(LEAD_KEY)) unlockPlans();
+/* ---------- Gated floor plans: always blurred; any click on a card opens the pop-up ---------- */
+$$('[data-plan-gate]').forEach((card) =>
+  card.addEventListener('click', () => openEnquiry(`Floor Plan: ${card.dataset.planGate}`)),
+);
 
 /* ---------- Lead forms → Google Sheets ---------- */
 const PHONE_RE = /^(\+?91[\s-]?)?[6-9]\d{9}$/;
@@ -199,7 +195,6 @@ $$<HTMLFormElement>('[data-lead-form]').forEach((form) => {
         });
       }
       store.set(LEAD_KEY, '1');
-      unlockPlans();
       gtag('event', 'generate_lead', { form_source: form.dataset.source, interest: payload.get('interest') });
       form.reset();
       if (status) { status.textContent = leads.successMessage; status.classList.add('is-success'); }
@@ -243,13 +238,7 @@ function showLb(i: number) {
   lb?.classList.toggle('single', lbItems.length < 2);
 }
 $$('[data-lightbox-item]').forEach((item) => {
-  item.addEventListener('click', (e) => {
-    const card = item.closest('[data-gated]');
-    if (card && card.getAttribute('data-gated') === 'true') {
-      e.preventDefault();
-      openEnquiry(`Plan Unlock: ${item.dataset.caption?.split(':')[0] || 'Plan'}`);
-      return;
-    }
+  item.addEventListener('click', () => {
     const group = item.closest('[data-lightbox-group]');
     lbItems = group ? $$('[data-lightbox-item]', group) : [item];
     showLb(lbItems.indexOf(item));

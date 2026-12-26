@@ -222,7 +222,9 @@ export const gallery = {
 
 // ─────────────────────────────────────────────────────────────────────────────
 // 12. UNIT PLANS & MASTER PLAN
-//     gated: true → image is blurred until the visitor submits the form
+//     gated: true  → every plan stays blurred (even after a visitor submits the form);
+//                    clicking a plan opens the enquiry pop-up.
+//     gated: false → plans are clear and open full-size in the image viewer.
 // ─────────────────────────────────────────────────────────────────────────────
 export const plans = {
   heading: 'Unit Plans & Master Plan',

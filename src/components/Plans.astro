@@ -33,21 +33,30 @@ import Icon from './Icon.astro';
         <ul class="plan-grid" data-lightbox-group={`plans-${i}`}>
           {g.items.map((p) => (
             <li>
-              <article class:list={['plan-card', { 'is-gated': plans.gated }]} data-gated={plans.gated ? 'true' : 'false'}>
+              {plans.gated ? (
+                <article class="plan-card is-gated" data-plan-gate={p.title}>
+                  {/* Blurred preview. The full-size plan is not linked here; any click opens the enquiry pop-up. */}
+                  <button type="button" class="plan-thumb" aria-label={`${plans.gateText}: ${p.title} (opens enquiry form)`}>
+                    <img src={p.src.replace('.webp', '-thumb.webp')} alt="" loading="lazy" decoding="async" width="800" height="566" />
+                    <span class="plan-lock" aria-hidden="true"><Icon name="lock" size={22} /><span>{plans.gateText}</span></span>
+                  </button>
+                  <div class="plan-body">
+                    <h3>{p.title}</h3>
+                    <p>{p.subtitle}</p>
+                  </div>
+                </article>
+              ) : (
+              <article class="plan-card">
                 <button type="button" class="plan-thumb" data-lightbox-item data-src={p.src} data-caption={`${p.title}: ${p.subtitle}`} aria-label={`View ${p.title}`}>
                   <img src={p.src.replace('.webp', '-thumb.webp')} alt={`${p.title} layout plan of Codename Monopoly`} loading="lazy" decoding="async" width="800" height="566" />
                   <span class="plan-zoom"><Icon name="zoom" size={20} /> View</span>
                 </button>
-                {plans.gated && (
-                  <button type="button" class="plan-lock" data-open-enquiry data-source={`Plan Unlock: ${p.title}`} data-unlock>
-                    <Icon name="lock" size={22} /><span>{plans.gateText}</span>
-                  </button>
-                )}
                 <div class="plan-body">
                   <h3>{p.title}</h3>
                   <p>{p.subtitle}</p>
                 </div>
               </article>
+              )}
             </li>
           ))}
         </ul>
