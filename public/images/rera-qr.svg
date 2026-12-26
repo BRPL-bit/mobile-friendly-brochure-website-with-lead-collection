@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-label="RERA QR code placeholder">
-  <rect width="160" height="160" fill="#fff"/>
-  <rect x="10" y="10" width="40" height="40" fill="none" stroke="#111" stroke-width="8"/>
-  <rect x="110" y="10" width="40" height="40" fill="none" stroke="#111" stroke-width="8"/>
-  <rect x="10" y="110" width="40" height="40" fill="none" stroke="#111" stroke-width="8"/>
-  <text x="80" y="78" font-family="Arial" font-size="13" text-anchor="middle" fill="#111">REPLACE WITH</text>
-  <text x="80" y="96" font-family="Arial" font-size="13" text-anchor="middle" fill="#111">RERA QR</text>
-</svg>

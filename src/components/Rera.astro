@@ -8,7 +8,7 @@ import { rera } from '../data/content';
       <h2 id="rera-title" class="section-title section-title--sm">{rera.heading}</h2>
       <p class="rera-no">Project Registration No.: <strong>{rera.registrationNo}</strong></p>
       <p class="muted">{rera.note}</p>
-      <a href={rera.website} target="_blank" rel="noopener">{rera.website.replace('https://', '')}</a>
+      <a href={rera.projectUrl || rera.website} target="_blank" rel="noopener">{rera.linkText}</a>
     </div>
   </div>
 </section>

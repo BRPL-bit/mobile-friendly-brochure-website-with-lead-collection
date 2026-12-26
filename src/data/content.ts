@@ -376,15 +376,18 @@ export const location = {
 
 // ─────────────────────────────────────────────────────────────────────────────
 // 16. RERA
-//     Replace /public/images/rera-qr.svg with the real QR (PNG/WebP/SVG) and
-//     update qrImage below if the file name changes.
+//     QR image: /public/images/rera-qr.png (replace the file to change it).
+//     projectUrl: the MahaRERA page the QR code opens.
 // ─────────────────────────────────────────────────────────────────────────────
 export const rera = {
   heading: 'MahaRERA Registration',
   projectName: 'Codename Monopoly',
-  registrationNo: 'PXXXXXXXXXXX', // ← MahaRERA project registration number
-  qrImage: '/images/rera-qr.svg',
+  registrationNo: 'P51700053764', // ← MahaRERA project registration number
+  qrImage: '/images/rera-qr.png',
   website: 'https://maharera.maharashtra.gov.in',
+  projectUrl:
+    'https://maharerait.mahaonline.gov.in/ProjectSummaryView/ProjectSummaryQRCodeView?id=Q2VydGlmaWNhdGVObz1QNTE3MDAwNTM3NjQmU2NhbnR5cGU9UmVnaXN0cmF0aW9uQ2VydGlmaWNhdGVRUlNjYW4=',
+  linkText: 'View registration on MahaRERA',
   note: 'The project is registered with MahaRERA. Details are available on the MahaRERA website under registered projects.',
 };
 

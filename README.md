@@ -28,7 +28,7 @@ mobile-friendly-brochure-website-with-lead-collection/
 │   ├── favicon.svg
 │   ├── apple-touch-icon.png
 │   └── images/
-│       ├── hero-1920.webp, hero-960.webp, og-image.jpg, location-map.webp, rera-qr.svg
+│       ├── hero-1920.webp, hero-960.webp, og-image.jpg, location-map.webp, rera-qr.png
 │       ├── amenities/   (9 images)
 │       ├── gallery/     (6 images)
 │       ├── plans/       (9 plans + thumbnails)
@@ -135,7 +135,7 @@ In GA4, go to **Admin → Events** and mark `generate_lead` as a **Key event** (
 | **Prices / cost sheet rows** | `costSheet.rows` (259) |
 | Connectivity times | `connectivity` (277) |
 | Google Map embed / directions | `location` (357) |
-| **RERA number** | `rera.registrationNo` (374). Replace `public/images/rera-qr.svg` with the real QR |
+| **RERA number / QR** | `rera.registrationNo` and `rera.projectUrl`. QR image: `public/images/rera-qr.png` |
 | Developer text and stats | `developer` (383) |
 | FAQs | `faqs` (405) |
 | Disclaimer | `disclaimer` (451) |
