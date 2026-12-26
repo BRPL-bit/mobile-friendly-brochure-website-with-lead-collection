@@ -294,7 +294,8 @@ address { font-style: normal; }
 @media (max-width: 560px) { .rera { flex-direction: column; text-align: center; } }
 
 /* Developer */
-.dev-logo { background: radial-gradient(circle at center, #3a2a1c, #1c1510); border: 1px solid var(--line); border-radius: var(--radius); padding: 30px; display: grid; place-items: center; }
+.dev-logo { background: var(--bg-alt); border: 1px solid var(--line); border-radius: var(--radius); padding: 30px; display: grid; place-items: center; }
+.dev-logo img { width: 100%; height: auto; }
 .stats--dev { margin-bottom: 0; }
 
 /* FAQ */
