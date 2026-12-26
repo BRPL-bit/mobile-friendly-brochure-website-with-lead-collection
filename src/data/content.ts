@@ -76,10 +76,10 @@ export const contact = {
   whatsappNumber: '9198XXXXXXXX', // country code + number, digits only
   whatsappMessage: 'Hi, I am interested in Codename Monopoly, Vashi. Please share details.',
   email: 'sales@example.com',
-  salesOffice: 'Next to Abbott Hotel, Sector 2, Vashi, Navi Mumbai, Maharashtra – 400703',
+  salesOffice: '23, 32, 33, Plot No. 22, Next to Abbott Hotel, Sector 2, Vashi, Navi Mumbai, Maharashtra – 400703',
   siteAddress: 'Level 23 Sales Lounge, Sector 2, Vashi, Navi Mumbai, Maharashtra – 400703',
   addressParts: {
-    street: 'Sector 2, Opp. Vashi Bus Depot, Next to Abbott Hotel',
+    street: '23, 32, 33, Plot No. 22, Next to Abbott Hotel, Sector 2',
     locality: 'Vashi, Navi Mumbai',
     region: 'Maharashtra',
     postalCode: '400703',
@@ -370,8 +370,8 @@ export const location = {
   intro: 'Sector 2, Vashi: opposite Vashi Bus Depot, next to Abbott Hotel.',
   mapImage: '/images/location-map.webp',
   mapImageAlt: 'Location map of Codename Monopoly, Sector 2 Vashi, showing nearby stations, hotels, hospitals and malls (not to scale)',
-  mapEmbedUrl: 'https://www.google.com/maps?q=Abbott+Hotel,+Sector+2,+Vashi,+Navi+Mumbai&output=embed',
-  directionsUrl: 'https://www.google.com/maps/dir/?api=1&destination=Abbott+Hotel+Sector+2+Vashi+Navi+Mumbai',
+  mapEmbedUrl: 'https://www.google.com/maps?q=Codename+Monopoly%2C+23%2C+32%2C+33%2C+Plot+No.+22%2C+next+to+Abbott+Hotel%2C+Sector+2%2C+Vashi%2C+Navi+Mumbai%2C+Maharashtra+400703&z=17&output=embed',
+  directionsUrl: 'https://www.google.com/maps/dir/?api=1&destination=Codename+Monopoly%2C+23%2C+32%2C+33%2C+Plot+No.+22%2C+next+to+Abbott+Hotel%2C+Sector+2%2C+Vashi%2C+Navi+Mumbai%2C+Maharashtra+400703',
 };
 
 // ─────────────────────────────────────────────────────────────────────────────
