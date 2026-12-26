@@ -214,7 +214,7 @@ export const gallery = {
     { src: '/images/gallery/elevation-evening.webp', alt: 'Codename Monopoly elevation at dusk, artist’s impression', caption: 'Elevation at dusk | Artist’s impression' },
     { src: '/images/gallery/elevation-day.webp', alt: 'Codename Monopoly daytime street view, artist’s impression', caption: 'Street view | Artist’s impression' },
     { src: '/images/gallery/elevation-night.webp', alt: 'Codename Monopoly night elevation, artist’s impression', caption: 'Night elevation | Artist’s impression' },
-    { src: '/images/gallery/site-progress-wide.webp', alt: 'Actual construction photo of Codename Monopoly, shot on 11 Feb 2026', caption: 'Actual image | Shot on 11.02.2026' },
+    { src: '/images/gallery/site-progress-wide.webp', alt: 'Actual photo of Codename Monopoly with its glass façade nearly complete', caption: 'Actual image | Latest construction progress' },
     { src: '/images/gallery/site-progress-aerial.webp', alt: 'Aerial actual photo of Codename Monopoly structure, shot on 11 Feb 2026', caption: 'Actual image | Shot on 11.02.2026' },
     { src: '/images/gallery/business-lounge.webp', alt: 'Business lounge with professionals meeting, representative image', caption: 'Business lounge | Representative image' },
   ],
