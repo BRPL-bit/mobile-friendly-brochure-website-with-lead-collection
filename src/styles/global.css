@@ -294,7 +294,9 @@ address { font-style: normal; }
 @media (max-width: 560px) { .rera { flex-direction: column; text-align: center; } }
 
 /* Developer */
-.dev-logo { background: radial-gradient(circle at center, #3a2a1c, #1c1510); border: 1px solid var(--line); border-radius: var(--radius); padding: 30px; display: grid; place-items: center; }
+.dev-logo { justify-self: center; width: min(100%, 300px); background: #f6efe4; border-radius: var(--radius); padding: 18px 24px; }
+.dev-logo img { width: 100%; height: auto; }
+@media (max-width: 860px) { .dev-logo { justify-self: start; width: min(100%, 240px); padding: 14px 18px; } }
 .stats--dev { margin-bottom: 0; }
 
 /* FAQ */
