@@ -192,15 +192,15 @@ export const amenities = {
   intro:
     'Curated indulgences, rooftop escapes, and everyday luxuries, because at Codename Monopoly, you don’t just win, you own it all.',
   items: [
-    { title: 'Fully Equipped Gymnasium', image: '/images/amenities/gym.webp', note: 'Artist’s impression' },
-    { title: 'Recreational Zone', image: '/images/amenities/recreation.webp', note: 'Artist’s impression' },
+    { title: 'Fully Equipped Gymnasium', image: '/images/amenities/gym.webp', note: 'Representative image' },
+    { title: 'Recreational Zone', image: '/images/amenities/recreation.webp', note: 'Representative image' },
     { title: 'Open-Air Restaurant', image: '/images/amenities/restaurant.webp', note: 'Representative image' },
-    { title: 'Open-Air Seating', image: '/images/amenities/seating.webp', note: 'Artist’s impression' },
-    { title: 'Thinking Pods', image: '/images/amenities/pods.webp', note: 'Artist’s impression' },
+    { title: 'Open-Air Seating', image: '/images/amenities/seating.webp', note: 'Representative image' },
+    { title: 'Thinking Pods', image: '/images/amenities/pods.webp', note: 'Representative image' },
     { title: 'Lush Green Garden Sit-out Zones', image: '/images/amenities/garden.webp', note: 'Representative image' },
     { title: 'Culinary Corner', image: '/images/amenities/culinary.webp', note: 'Representative image' },
-    { title: 'Multipurpose Room', image: '/images/amenities/multipurpose.webp', note: 'Artist’s impression' },
-    { title: 'Yoga & Aerobics Corner', image: '/images/amenities/yoga.webp', note: 'Artist’s impression' },
+    { title: 'Multipurpose Room', image: '/images/amenities/multipurpose.webp', note: 'Representative image' },
+    { title: 'Yoga & Aerobics Corner', image: '/images/amenities/yoga.webp', note: 'Representative image' },
   ],
 };
 
