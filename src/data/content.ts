@@ -398,7 +398,7 @@ export const developer = {
   heading: 'About the Developer',
   name: 'Akshar | Bhagwati',
   legalName: 'Akshar Bhagwati Ventures LLP',
-  logo: '/images/brand/akshar-bhagwati-logo.svg', // shown small on a light card
+  logo: '/images/brand/developer-logos.webp',
   logoAlt: 'Akshar (Inspire Life) and Bhagwati (Innovation in Realty) logos',
   paragraphs: [
     'Codename Monopoly is a joint development by Akshar (Inspire Life) and Bhagwati (Innovation in Realty), bringing together the strengths of two established real estate developers.',
