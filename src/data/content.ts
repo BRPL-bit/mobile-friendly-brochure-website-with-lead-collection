@@ -36,12 +36,19 @@ export const brand = {
 };
 
 // ─────────────────────────────────────────────────────────────────────────────
-// 2. GOOGLE ANALYTICS 4: replace G-XXXXXXXXXX once.
-//    (Or set PUBLIC_GA4_ID in Cloudflare Pages env vars, which overrides this.)
-//    While it is still G-XXXXXXXXXX, the tracking script is NOT loaded.
+// 2. GOOGLE ANALYTICS 4 + GOOGLE ADS
+//    ga4Id: replace G-XXXXXXXXXX once (or set PUBLIC_GA4_ID in Cloudflare env vars).
+//           While it is still G-XXXXXXXXXX, GA4 is not loaded.
+//    googleAdsId: your Google Ads tag ID (AW-…). '' turns the Ads tag off.
+//    googleAdsLeadLabel: the conversion label from Google Ads → Goals → Conversions →
+//           your "Submit lead form" action → Tag setup → "send_to: AW-…/THIS_PART".
+//           When set, every successful enquiry is counted as a Google Ads conversion.
+//    Both tags respect the cookie banner (Consent Mode).
 // ─────────────────────────────────────────────────────────────────────────────
 export const analytics = {
   ga4Id: (import.meta.env.PUBLIC_GA4_ID as string | undefined) || 'G-XXXXXXXXXX',
+  googleAdsId: 'AW-18348256463',
+  googleAdsLeadLabel: '', // e.g. 'AbC-D_efG-h12_34-567'
 };
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -488,10 +495,10 @@ export const footer = {
 // ─────────────────────────────────────────────────────────────────────────────
 export const cookieBanner = {
   enabled: true,
-  // true  = GA4 stays OFF until the visitor clicks Accept (strict, GDPR-style)
-  // false = GA4 runs by default; Decline switches it off (common in India)
+  // true  = GA4 and Google Ads stay OFF until the visitor clicks Accept (strict, GDPR-style)
+  // false = GA4 and Google Ads run by default; Decline switches it off (common in India)
   requireConsent: false,
-  text: 'We use cookies to understand how visitors use this site and to improve it.',
+  text: 'We use cookies to understand how visitors use this site, measure our ads and improve the site.',
   accept: 'Accept',
   decline: 'Decline',
 };
@@ -509,7 +516,7 @@ export const legalPages = {
       { heading: 'Who we are', paragraphs: ['This website is operated by {operator} ("we", "us"). This policy explains how we handle personal information you share with us through this website.'] },
       { heading: 'Information we collect', paragraphs: ['When you submit an enquiry form we collect your name, mobile number, email address, your area of interest, budget range (if provided) and any message. We also record the page, date and time of your enquiry and campaign parameters (such as UTM tags) present in the link you used.', 'We automatically collect limited technical information (device, browser, approximate location, pages viewed) through Google Analytics, as described in our Cookie Policy.'] },
       { heading: 'How we use it', paragraphs: ['To respond to your enquiry, share project information, cost sheets and floor plans, arrange site visits, and send updates about the project by call, SMS, WhatsApp or email. To measure and improve the performance of this website and our campaigns.'] },
-      { heading: 'Sharing', paragraphs: ['We may share your enquiry with the project developer and its authorised sales team solely to service your enquiry. We use trusted service providers (such as Google Workspace for storing enquiries and Google Analytics for measurement). We do not sell your personal information.'] },
+      { heading: 'Sharing', paragraphs: ['We may share your enquiry with the project developer and its authorised sales team solely to service your enquiry. We use trusted service providers (such as Google Workspace for storing enquiries and Google Analytics and Google Ads for measurement). We do not sell your personal information.'] },
       { heading: 'Retention & security', paragraphs: ['We keep enquiry data only as long as needed for the purposes above or as required by law, and we apply reasonable technical and organisational safeguards to protect it.'] },
       { heading: 'Your rights', paragraphs: ['You may ask to access, correct or delete your personal information, or opt out of marketing communication at any time, by writing to {email}. Requests are handled in line with the Digital Personal Data Protection Act, 2023 and other applicable laws.'] },
       { heading: 'Changes', paragraphs: ['We may update this policy from time to time. The latest version will always be available on this page.'] },
@@ -520,8 +527,8 @@ export const legalPages = {
     description: 'How the Codename Monopoly website uses cookies and similar technologies.',
     sections: [
       { heading: 'What are cookies?', paragraphs: ['Cookies are small text files stored on your device by your browser. They help websites work and provide information to site owners.'] },
-      { heading: 'Cookies we use', paragraphs: ['Essential: we store your cookie choice in your browser so the banner is not shown again.', 'Analytics: Google Analytics 4 (cookies beginning with _ga) helps us understand how visitors use the site, which pages are popular and which campaigns bring enquiries. The data is aggregated and does not identify you personally.', 'Embedded content: the Google Maps embed (loaded only when you click to view the map) may set cookies controlled by Google.'] },
-      { heading: 'Managing cookies', paragraphs: ['You can accept or decline analytics cookies using the banner on this site. You can also block or delete cookies in your browser settings, or install the Google Analytics opt-out browser add-on.'] },
+      { heading: 'Cookies we use', paragraphs: ['Essential: we store your cookie choice in your browser so the banner is not shown again.', 'Analytics: Google Analytics 4 (cookies beginning with _ga) helps us understand how visitors use the site, which pages are popular and which campaigns bring enquiries. The data is aggregated and does not identify you personally.', 'Advertising: Google Ads (cookies such as _gcl_au) measures which of our ads lead to an enquiry and may be used to show our ads to past visitors. Declining cookies switches this off.', 'Embedded content: the Google Maps embed (loaded only when you click to view the map) may set cookies controlled by Google.'] },
+      { heading: 'Managing cookies', paragraphs: ['You can accept or decline analytics and advertising cookies using the banner on this site. You can also block or delete cookies in your browser settings, or install the Google Analytics opt-out browser add-on.'] },
       { heading: 'Contact', paragraphs: ['Questions about this policy can be sent to {email}.'] },
     ],
   },
@@ -552,3 +559,4 @@ export const legalPages = {
 export const whatsappLink = `https://wa.me/${contact.whatsappNumber}?text=${encodeURIComponent(contact.whatsappMessage)}`;
 export const telLink = `tel:${contact.phoneLink}`;
 export const gaEnabled = /^G-[A-Z0-9]+$/.test(analytics.ga4Id) && analytics.ga4Id !== 'G-XXXXXXXXXX';
+export const adsEnabled = /^AW-[0-9]+$/.test(analytics.googleAdsId);

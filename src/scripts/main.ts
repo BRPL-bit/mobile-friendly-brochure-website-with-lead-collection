@@ -196,6 +196,8 @@ $$<HTMLFormElement>('[data-lead-form]').forEach((form) => {
       }
       store.set(LEAD_KEY, '1');
       gtag('event', 'generate_lead', { form_source: form.dataset.source, interest: payload.get('interest') });
+      const adsLead = (window as unknown as { cmAdsLead?: string }).cmAdsLead;
+      if (adsLead) gtag('event', 'conversion', { send_to: adsLead });
       form.reset();
       if (status) { status.textContent = leads.successMessage; status.classList.add('is-success'); }
       const redirect = form.dataset.redirect;
@@ -307,7 +309,7 @@ $$('[data-cookie]').forEach((b) =>
   b.addEventListener('click', () => {
     const v = b.dataset.cookie === 'granted' ? 'granted' : 'denied';
     store.set('cm_consent', v);
-    gtag('consent', 'update', { analytics_storage: v, ad_storage: v, ad_user_data: v });
+    gtag('consent', 'update', { analytics_storage: v, ad_storage: v, ad_user_data: v, ad_personalization: v });
     if (banner) banner.hidden = true;
   }),
 );
