@@ -48,7 +48,7 @@ export const brand = {
 export const analytics = {
   ga4Id: (import.meta.env.PUBLIC_GA4_ID as string | undefined) || 'G-XXXXXXXXXX',
   googleAdsId: 'AW-18348256463',
-  googleAdsLeadLabel: '', // e.g. 'AbC-D_efG-h12_34-567'
+  googleAdsLeadLabel: 'CJvcCIv26d8cEM_ZkK1E', // 'New Submit lead form' conversion action
 };
 
 // ─────────────────────────────────────────────────────────────────────────────
