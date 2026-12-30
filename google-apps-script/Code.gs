@@ -5,7 +5,8 @@
  *  1. Open the leads spreadsheet (SPREADSHEET_ID below). Leads are written to the
  *     tab named in SHEET_NAME; it is created automatically, with headers, if missing.
  *  2. In that spreadsheet: Extensions → Apps Script. Delete any code, paste this file, Save.
- *  3. (Optional) Set NOTIFY_EMAIL below to get an email for every new lead.
+ *  3. NOTIFY_EMAIL below gets an email for every new lead. After changing it,
+ *     run testEmail once (to allow sending) and deploy a New version.
  *  4. Click Deploy → New deployment → gear icon → "Web app".
  *       Description: Website leads
  *       Execute as:  Me
@@ -22,7 +23,7 @@
 // Leads spreadsheet: https://docs.google.com/spreadsheets/d/1cTAhz0BdjqiWvhWjBf6WPYX04TFIwFVBNWPE5-BYZsM/edit
 var SPREADSHEET_ID = '1cTAhz0BdjqiWvhWjBf6WPYX04TFIwFVBNWPE5-BYZsM';
 var SHEET_NAME = 'Codename Monopoly';
-var NOTIFY_EMAIL = ''; // e.g. 'sales@yourdomain.com' (leave '' for no emails)
+var NOTIFY_EMAIL = 'brillsworth@gmail.com'; // every new lead is emailed here ('' = no emails; separate several with commas)
 
 var COLUMNS = [
   'Timestamp', 'Name', 'Phone', 'Email', 'Interest', 'Budget', 'Message',
@@ -66,20 +67,7 @@ function doPost(e) {
     ]);
 
     if (NOTIFY_EMAIL) {
-      MailApp.sendEmail({
-        to: NOTIFY_EMAIL,
-        subject: 'New Monopoly lead: ' + clean_(p.name) + ' (' + phone + ')',
-        body:
-          'Name: ' + clean_(p.name) + '\n' +
-          'Phone: ' + phone + '\n' +
-          'Email: ' + clean_(p.email) + '\n' +
-          'Interest: ' + clean_(p.interest) + '\n' +
-          'Budget: ' + clean_(p.budget) + '\n' +
-          'Message: ' + clean_(p.message) + '\n' +
-          'Source: ' + clean_(p.source) + '\n' +
-          'Campaign: ' + clean_(p.utm_source) + ' / ' + clean_(p.utm_medium) + ' / ' + clean_(p.utm_campaign) + '\n' +
-          'Page: ' + clean_(p.page)
-      });
+      try { sendLeadEmail_(p, phone); } catch (mailErr) { console.error('Lead email failed: ' + mailErr); }
     }
     return json_({ ok: true });
   } catch (err) {
@@ -87,6 +75,34 @@ function doPost(e) {
   } finally {
     lock.releaseLock();
   }
+}
+
+// Emails one lead to NOTIFY_EMAIL. The lead is already saved in the sheet, so a mail
+// problem never loses it.
+function sendLeadEmail_(p, phone) {
+  var mail = {
+    to: NOTIFY_EMAIL,
+    subject: 'New Monopoly lead: ' + clean_(p.name) + ' (' + phone + ')',
+    body:
+      'Name: ' + clean_(p.name) + '\n' +
+      'Phone: ' + phone + '\n' +
+      'Email: ' + clean_(p.email) + '\n' +
+      'Interest: ' + clean_(p.interest) + '\n' +
+      'Budget: ' + clean_(p.budget) + '\n' +
+      'Message: ' + clean_(p.message) + '\n' +
+      'Source: ' + clean_(p.source) + '\n' +
+      'Campaign: ' + clean_(p.utm_source) + ' / ' + clean_(p.utm_medium) + ' / ' + clean_(p.utm_campaign) + '\n' +
+      'Page: ' + clean_(p.page) + '\n\n' +
+      'All leads: https://docs.google.com/spreadsheets/d/' + SPREADSHEET_ID + '/edit'
+  };
+  if (clean_(p.email)) mail.replyTo = clean_(p.email); // "Reply" goes straight to the visitor
+  MailApp.sendEmail(mail);
+}
+
+// Run this once from the Apps Script editor (select testEmail ▸ Run) to allow the
+// script to send email and to check that the alert arrives. It does not add a sheet row.
+function testEmail() {
+  sendLeadEmail_({ name: 'Test lead', email: '', interest: 'Office Space', source: 'Test from Apps Script editor' }, '+910000000000');
 }
 
 // Visiting the /exec URL in a browser shows this (handy to test the deployment).
