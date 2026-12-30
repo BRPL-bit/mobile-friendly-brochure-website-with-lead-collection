@@ -78,9 +78,9 @@ export const leads = {
 // 4. CONTACT DETAILS (phone, WhatsApp, email, address)
 // ─────────────────────────────────────────────────────────────────────────────
 export const contact = {
-  phoneDisplay: '+91 98XXX XXXXX', // shown on the page
-  phoneLink: '+9198XXXXXXXX', // used in tel: links (country code, no spaces)
-  whatsappNumber: '9198XXXXXXXX', // country code + number, digits only
+  phoneDisplay: '+91 96199 11362', // shown on the page
+  phoneLink: '+919619911362', // used in tel: links (country code, no spaces)
+  whatsappNumber: '919619911362', // country code + number, digits only
   whatsappMessage: 'Hi, I am interested in Codename Monopoly, Vashi. Please share details.',
   email: 'sales@example.com',
   salesOffice: '23, 32, 33, Plot No. 22, Next to Abbott Hotel, Sector 2, Vashi, Navi Mumbai, Maharashtra – 400703',
