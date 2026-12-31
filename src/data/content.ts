@@ -50,8 +50,8 @@ export const brand = {
 // ─────────────────────────────────────────────────────────────────────────────
 export const analytics = {
   ga4Id: (import.meta.env.PUBLIC_GA4_ID as string | undefined) || 'G-XXXXXXXXXX',
-  googleAdsId: 'AW-18348256463',
-  googleAdsLeadLabel: 'CJvcCIv26d8cEM_ZkK1E', // 'New Submit lead form' conversion action
+  googleAdsId: '', // Google Ads now runs through Google Tag Manager (AW-18348256463). Set it here again only if you remove it from GTM.
+  googleAdsLeadLabel: 'CJvcCIv26d8cEM_ZkK1E', // used only when googleAdsId is set; in GTM, fire this label on the generate_lead event
   googleTagManagerId: 'GTM-MPJCKN9J',
 };
 
