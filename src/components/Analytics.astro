@@ -1,8 +1,10 @@
 ---
 // Google tag (gtag.js) for GA4 and Google Ads, placed in <head> by BaseLayout.
 // IDs come from content.ts → analytics. The script loads once and configures each
-// enabled ID; nothing loads while both are unset. Consent Mode follows the cookie banner.
-import { analytics, gaEnabled, adsEnabled, cookieBanner } from '../data/content';
+// enabled ID; nothing loads while both are unset. Google Tag Manager (if set) loads after
+// the consent defaults. Consent Mode follows the cookie banner.
+import { analytics, gaEnabled, adsEnabled, gtmEnabled, cookieBanner } from '../data/content';
+const gtmId = gtmEnabled ? analytics.googleTagManagerId : '';
 const gaId = analytics.ga4Id;
 const adsId = analytics.googleAdsId;
 const adsLead = adsEnabled && analytics.googleAdsLeadLabel ? `${adsId}/${analytics.googleAdsLeadLabel}` : '';
@@ -10,7 +12,7 @@ const loaderId = gaEnabled ? gaId : adsEnabled ? adsId : '';
 const requireConsent = cookieBanner.enabled && cookieBanner.requireConsent;
 ---
 {loaderId && <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${loaderId}`}></script>}
-<script is:inline define:vars={{ gaId, gaEnabled, adsId, adsEnabled, adsLead, requireConsent }}>
+<script is:inline define:vars={{ gaId, gaEnabled, adsId, adsEnabled, adsLead, gtmId, requireConsent }}>
   window.dataLayer = window.dataLayer || [];
   function gtag() { dataLayer.push(arguments); }
   window.gtag = gtag;
@@ -27,4 +29,12 @@ const requireConsent = cookieBanner.enabled && cookieBanner.requireConsent;
   gtag('js', new Date());
   if (gaEnabled) gtag('config', gaId);
   if (adsEnabled) gtag('config', adsId);
+  // Google Tag Manager (loaded after the consent defaults above, so its tags follow them)
+  if (gtmId) {
+    dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+    var gtmScript = document.createElement('script');
+    gtmScript.async = true;
+    gtmScript.src = 'https://www.googletagmanager.com/gtm.js?id=' + gtmId;
+    document.head.appendChild(gtmScript);
+  }
 </script>

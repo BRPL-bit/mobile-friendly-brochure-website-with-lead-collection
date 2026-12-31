@@ -43,12 +43,16 @@ export const brand = {
 //    googleAdsLeadLabel: the conversion label from Google Ads → Goals → Conversions →
 //           your "Submit lead form" action → Tag setup → "send_to: AW-…/THIS_PART".
 //           When set, every successful enquiry is counted as a Google Ads conversion.
-//    Both tags respect the cookie banner (Consent Mode).
+//    googleTagManagerId: your Tag Manager container (GTM-…). '' turns it off. Site events
+//           (generate_lead, enquiry_open, whatsapp_click, call_click, …) are pushed to
+//           the dataLayer, so they can be used as Custom Event triggers in GTM.
+//    All tags respect the cookie banner (Consent Mode).
 // ─────────────────────────────────────────────────────────────────────────────
 export const analytics = {
   ga4Id: (import.meta.env.PUBLIC_GA4_ID as string | undefined) || 'G-XXXXXXXXXX',
   googleAdsId: 'AW-18348256463',
   googleAdsLeadLabel: 'CJvcCIv26d8cEM_ZkK1E', // 'New Submit lead form' conversion action
+  googleTagManagerId: 'GTM-MPJCKN9J',
 };
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -560,3 +564,4 @@ export const whatsappLink = `https://wa.me/${contact.whatsappNumber}?text=${enco
 export const telLink = `tel:${contact.phoneLink}`;
 export const gaEnabled = /^G-[A-Z0-9]+$/.test(analytics.ga4Id) && analytics.ga4Id !== 'G-XXXXXXXXXX';
 export const adsEnabled = /^AW-[0-9]+$/.test(analytics.googleAdsId);
+export const gtmEnabled = /^GTM-[A-Z0-9]+$/.test(analytics.googleTagManagerId);

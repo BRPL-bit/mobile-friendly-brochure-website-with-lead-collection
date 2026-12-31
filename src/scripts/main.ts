@@ -5,8 +5,12 @@ import { leads } from '../data/content';
 
 type Gtag = (...args: unknown[]) => void;
 const gtag: Gtag = (...args) => {
-  const g = (window as unknown as { gtag?: Gtag }).gtag;
-  if (typeof g === 'function') g(...args);
+  const w = window as unknown as { gtag?: Gtag; dataLayer?: unknown[] };
+  if (typeof w.gtag === 'function') w.gtag(...args);
+  // Mirror events to the dataLayer as plain objects so Google Tag Manager can use them as triggers
+  if (args[0] === 'event' && typeof args[1] === 'string' && w.dataLayer) {
+    w.dataLayer.push({ event: args[1], ...((args[2] as object) || {}) });
+  }
 };
 
 const $ = <T extends Element = HTMLElement>(sel: string, root: ParentNode = document) => root.querySelector<T>(sel);

@@ -20,6 +20,7 @@ interface Props {
   preloadImage?: { src: string; srcset?: string };
 }
 const { title, description, path, noindex, keywords, schema, preloadImage } = Astro.props;
+import { analytics, gtmEnabled } from '../data/content';
 ---
 <!doctype html>
 <html lang={site.language}>
@@ -40,6 +41,9 @@ const { title, description, path, noindex, keywords, schema, preloadImage } = As
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&display=swap" />
   </head>
   <body>
+    {gtmEnabled && (
+      <noscript><iframe src={`https://www.googletagmanager.com/ns.html?id=${analytics.googleTagManagerId}`} height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+    )}
     <a class="skip-link" href="#main">Skip to content</a>
     <Header />
     <main id="main">
