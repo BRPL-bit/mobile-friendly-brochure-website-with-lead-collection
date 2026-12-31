@@ -3,7 +3,8 @@
 // IDs come from content.ts → analytics. The script loads once and configures each
 // enabled ID; nothing loads while both are unset. Google Tag Manager (if set) loads after
 // the consent defaults. Consent Mode follows the cookie banner.
-import { analytics, gaEnabled, adsEnabled, gtmEnabled, cookieBanner } from '../data/content';
+import { analytics, gaEnabled, adsEnabled, gtmEnabled, clarityEnabled, cookieBanner } from '../data/content';
+const clarityId = clarityEnabled ? analytics.clarityId : '';
 const gtmId = gtmEnabled ? analytics.googleTagManagerId : '';
 const gaId = analytics.ga4Id;
 const adsId = analytics.googleAdsId;
@@ -12,7 +13,7 @@ const loaderId = gaEnabled ? gaId : adsEnabled ? adsId : '';
 const requireConsent = cookieBanner.enabled && cookieBanner.requireConsent;
 ---
 {loaderId && <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${loaderId}`}></script>}
-<script is:inline define:vars={{ gaId, gaEnabled, adsId, adsEnabled, adsLead, gtmId, requireConsent }}>
+<script is:inline define:vars={{ gaId, gaEnabled, adsId, adsEnabled, adsLead, gtmId, clarityId, requireConsent }}>
   window.dataLayer = window.dataLayer || [];
   function gtag() { dataLayer.push(arguments); }
   window.gtag = gtag;
@@ -36,5 +37,16 @@ const requireConsent = cookieBanner.enabled && cookieBanner.requireConsent;
     gtmScript.async = true;
     gtmScript.src = 'https://www.googletagmanager.com/gtm.js?id=' + gtmId;
     document.head.appendChild(gtmScript);
+  }
+  // Microsoft Clarity (heatmaps & session recordings). Consent follows the cookie banner;
+  // when declined, Clarity runs without cookies.
+  if (clarityId) {
+    (function (c, l, a, r, i, t, y) {
+      c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
+      t = l.createElement(r); t.async = 1; t.src = 'https://www.clarity.ms/tag/' + i;
+      y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+    })(window, document, 'clarity', 'script', clarityId);
+    var cv = allowed ? 'granted' : 'denied';
+    window.clarity('consentv2', { ad_Storage: cv, analytics_Storage: cv });
   }
 </script>

@@ -314,6 +314,8 @@ $$('[data-cookie]').forEach((b) =>
     const v = b.dataset.cookie === 'granted' ? 'granted' : 'denied';
     store.set('cm_consent', v);
     gtag('consent', 'update', { analytics_storage: v, ad_storage: v, ad_user_data: v, ad_personalization: v });
+    const clarity = (window as unknown as { clarity?: (...a: unknown[]) => void }).clarity;
+    if (typeof clarity === 'function') clarity('consentv2', { ad_Storage: v, analytics_Storage: v });
     if (banner) banner.hidden = true;
   }),
 );

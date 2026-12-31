@@ -14,6 +14,7 @@ interface Props {
 const { id, source, submitLabel = 'Get Details', showMessage = false, redirect = true, compact = false } = Astro.props;
 ---
 <form
+  data-clarity-mask="true"
   class:list={['lead-form', { 'lead-form--compact': compact }]}
   id={id}
   data-lead-form
