@@ -106,13 +106,13 @@ export const contact = {
 // 5. WEBSITE OPERATOR (who runs this site: used in footer + legal pages)
 // ─────────────────────────────────────────────────────────────────────────────
 export const operator = {
-  name: 'Your Company Name', // ← e.g. your agency / channel-partner firm
-  role: 'Authorised Channel Partner',
-  agentReraNo: 'A5XXXXXXXXXX', // MahaRERA agent registration no. ('' to hide)
+  name: 'Brillsworth Realty Pvt. Ltd.',
+  role: 'Authorized Strategic Partner',
+  agentReraNo: 'A041332401222', // MahaRERA agent registration no. ('' to hide)
   email: 'privacy@example.com',
   // Shown in the disclaimer. Set to '' to hide.
   notOfficialNote:
-    'This website is managed by an authorised channel partner and is not the official website of the developer. It is for information purposes only.',
+    'This website is managed by Brillsworth Realty Pvt. Ltd., Authorized Strategic Partner (MahaRERA No. A041332401222), and is not the official website of the developer. It is for information purposes only.',
 };
 
 // ─────────────────────────────────────────────────────────────────────────────
